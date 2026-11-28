@@ -1,4 +1,4 @@
-"""Aplica ou restaura a tradução parcial do SimpleRockets 2 v0.8.107.0."""
+"""Aplica ou restaura a tradução parcial do SimpleRockets 2."""
 
 import argparse
 import bz2
@@ -13,10 +13,9 @@ from tempfile import TemporaryDirectory
 
 PATCHES = Path(__file__).resolve().parent / "patches"
 BACKUP = "_backup_idioma_original"
-FILES = (
-    "SimpleRockets2_Data/level2",
-    "SimpleRockets2_Data/resources.assets",
-    "SimpleRockets2_Data/Managed/SimpleRockets2.dll",
+EDITIONS = (
+    ("0.8.107.0", PATCHES, False),
+    ("0.9.704.0", PATCHES / "0.9.704.0", True),
 )
 
 
@@ -81,13 +80,27 @@ def apply_bsdiff(original, patch, expected_size):
     return result
 
 
-def stage_changes(game, staging, restore):
-    manifest = json.loads((PATCHES / "manifesto.json").read_text(encoding="utf-8"))
+def select_patch(game):
+    current = {}
+    for version, folder, nested_backup in EDITIONS:
+        manifest = json.loads((folder / "manifesto.json").read_text(encoding="utf-8"))
+        for name, entry in manifest.items():
+            if name not in current:
+                target = game / name
+                current[name] = digest(target.read_bytes()) if target.is_file() else None
+            if current[name] not in (entry["original"], entry["traduzido"]):
+                break
+        else:
+            return version, folder, nested_backup, manifest
+    versions = " e ".join(version for version, _, _ in EDITIONS)
+    raise ValueError(f"Os arquivos do jogo não correspondem às instalações compatíveis ({versions}).")
+
+
+def stage_changes(game, staging, restore, folder, nested_backup, manifest):
     changes = []
-    for name in FILES:
+    for name, entry in manifest.items():
         target = game / name
         data = target.read_bytes()
-        entry = manifest[name]
         current = digest(data)
         wanted = entry["original" if restore else "traduzido"]
         if current == wanted:
@@ -95,7 +108,7 @@ def stage_changes(game, staging, restore):
         if current != entry["traduzido" if restore else "original"]:
             raise ValueError(f"{target.name} não corresponde à versão compatível.")
 
-        backup = game / BACKUP / target.name
+        backup = game / BACKUP / (name if nested_backup else target.name)
         if backup.exists():
             original = backup.read_bytes()
             if digest(original) != entry["original"]:
@@ -111,7 +124,7 @@ def stage_changes(game, staging, restore):
         if restore:
             output.write_bytes(original)
         else:
-            patch = (PATCHES / (target.name + ".bsdiff")).read_bytes()
+            patch = (folder / (target.name + ".bsdiff")).read_bytes()
             output.write_bytes(apply_bsdiff(original, patch, entry["tamanho_traduzido"]))
         if digest(output.read_bytes()) != wanted:
             raise ValueError(f"Falha na verificação de {target.name}.")
@@ -122,13 +135,14 @@ def stage_changes(game, staging, restore):
 def change_language(game, restore):
     if not (game / "SimpleRockets2.exe").is_file():
         raise ValueError("Selecione a pasta que contém o arquivo SimpleRockets2.exe.")
+    version, folder, nested_backup, manifest = select_patch(game)
     with TemporaryDirectory(prefix=".sr2-ptbr-", dir=game) as temporary:
         staging = Path(temporary)
-        changes = stage_changes(game, staging, restore)
+        changes = stage_changes(game, staging, restore, folder, nested_backup, manifest)
         if not restore:
             for _, rollback, _, backup in changes:
                 if not backup.exists():
-                    backup.parent.mkdir(exist_ok=True)
+                    backup.parent.mkdir(parents=True, exist_ok=True)
                     staged_backup = staging / (backup.name + ".backup")
                     shutil.copyfile(rollback, staged_backup)
                     os.replace(staged_backup, backup)
@@ -144,7 +158,7 @@ def change_language(game, restore):
             raise
 
     if not changes:
-        print("O jogo já está no idioma selecionado.")
+        print(f"O SimpleRockets 2 v{version} já está no idioma selecionado.")
     else:
         print("Idioma original restaurado." if restore else "Tradução PT-BR instalada.")
 

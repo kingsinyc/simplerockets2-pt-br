@@ -1,0 +1,22 @@
+{
+  "SimpleRockets2_Data/level2": {
+    "original": "e67dea9b4b19b1cbcfa68b045e91f0b9aeeef9324a8dd319b4242cf9cd586185",
+    "traduzido": "ad8d35fc952123bd055722bd50a59fb71ec65773bab294947bf136c40c28a029",
+    "tamanho_traduzido": 15360
+  },
+  "SimpleRockets2_Data/resources.assets": {
+    "original": "78dcdbad3a607110f2c714b2216b411621f259cebfa9218cb823c113f5211358",
+    "traduzido": "1d927f37da60f121c1a8e8086ff161d2f020c33d39762f758cd562feb6ed6f34",
+    "tamanho_traduzido": 41727328
+  },
+  "SimpleRockets2_Data/Managed/SimpleRockets2.dll": {
+    "original": "c7d98e7b54007556250bcf61cf712ff562e9b61cbd01e50b7aeeeb90c47ede6f",
+    "traduzido": "dd82b1c849bb79ffe332e33e8066b780525c7656c81aad80ba41d7340eb09ea6",
+    "tamanho_traduzido": 3724800
+  },
+  "SimpleRockets2_Data/Managed/ModApi.dll": {
+    "original": "02bdd052c3f35f00c698830e9c361f10ed2e94f25eb32515f8aa77cd10c0d4ff",
+    "traduzido": "f848528f3bbfc26cfa2ed1c9cadbb991a65bfbadffb63344042a0be8426049fb",
+    "tamanho_traduzido": 1669632
+  }
+}

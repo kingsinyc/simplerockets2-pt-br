@@ -1,13 +1,18 @@
 # SimpleRockets 2 em português brasileiro
 
-Tradução comunitária parcial para o **SimpleRockets 2 v0.8.107.0 no Windows**. Inclui menus, editor de foguetes, painel de voo, descrições de peças e textos de missões e tutoriais. Alguns nomes de peças e indicadores ainda aparecem em inglês.
+Tradução comunitária parcial para o **SimpleRockets 2 no Windows**. Inclui menus, editor de foguetes, painel de voo, descrições de peças e textos de missões e tutoriais. Alguns nomes de peças, propriedades e indicadores ainda aparecem em inglês.
 
-O repositório contém o patch e o aplicador. O patch exige os arquivos da sua instalação e confere se correspondem à versão compatível antes de aplicar as alterações.
+| Versão do jogo | Tradução disponível |
+| --- | --- |
+| **0.8.107.0** | Interface, descrições, missões e tutoriais |
+| **0.9.704.0** | Interface, descrições, missões, tutoriais, principais blocos do Vizzy e opções como **Acelerador**, **Arfagem** e **Rumo** |
+
+O aplicador identifica a versão pelos arquivos da instalação e verifica a compatibilidade antes de aplicar o patch.
 
 ## Como instalar
 
 1. Feche o jogo.
-2. Baixe o ZIP do repositório em **Code → Download ZIP** e extraia.
+2. Na branch **main**, baixe o ZIP em **Code → Download ZIP** e extraia.
 3. Com o Python 3 instalado, abra o PowerShell na pasta extraída. Execute o comando abaixo com o caminho da pasta que contém o executável do jogo.
 
    ```powershell
