@@ -1,0 +1,17 @@
+{
+  "SimpleRockets2_Data/level2": {
+    "original": "dcbf85f9498ba4319bb574a3c877b7d21ead9053d87d6a4b087cea29705019d8",
+    "traduzido": "5fb7f8b601e1e500ae1de93985bd07965403f2656f317f4ad72d734ba2c84de8",
+    "tamanho_traduzido": 15280
+  },
+  "SimpleRockets2_Data/resources.assets": {
+    "original": "cbb5d0a805552a996ea5de99bbb8f5468d672a0b626eaf53ed9e253a211fe2d9",
+    "traduzido": "831bdb75324ca51c55e1a501c34fa98590fd53ae11d69685e4c8089bccab9539",
+    "tamanho_traduzido": 35816608
+  },
+  "SimpleRockets2_Data/Managed/SimpleRockets2.dll": {
+    "original": "39c3ba801c04a92c2cca0e3cf61c55abf1a23de4374c2609de189c65219958ba",
+    "traduzido": "81e0d0ef0f19dbbf636ccf1c25e7085746f52a91f2b5d220c15ee9b7bbd1d22c",
+    "tamanho_traduzido": 2520064
+  }
+}

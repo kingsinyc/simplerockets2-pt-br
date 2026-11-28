@@ -1,0 +1,166 @@
+"""Aplica ou restaura a tradução parcial do SimpleRockets 2 v0.8.107.0."""
+
+import argparse
+import bz2
+import hashlib
+import json
+import os
+import shutil
+import sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+
+PATCHES = Path(__file__).resolve().parent / "patches"
+BACKUP = "_backup_idioma_original"
+FILES = (
+    "SimpleRockets2_Data/level2",
+    "SimpleRockets2_Data/resources.assets",
+    "SimpleRockets2_Data/Managed/SimpleRockets2.dll",
+)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def decode_offset(raw):
+    """BSDIFF40 usa inteiros little-endian com sinal no bit mais alto."""
+    value = int.from_bytes(raw, "little")
+    magnitude = value & ((1 << 63) - 1)
+    return -magnitude if value >> 63 else magnitude
+
+
+def apply_bsdiff(original, patch, expected_size):
+    if len(patch) < 32 or patch[:8] != b"BSDIFF40":
+        raise ValueError("Cabeçalho do patch inválido.")
+    control_size = decode_offset(patch[8:16])
+    diff_size = decode_offset(patch[16:24])
+    size = decode_offset(patch[24:32])
+    control_end = 32 + control_size
+    diff_end = control_end + diff_size
+    if min(control_size, diff_size) < 0 or diff_end > len(patch) or size != expected_size:
+        raise ValueError("Tamanho do patch inválido.")
+
+    control = bz2.decompress(patch[32:control_end])
+    diff = bz2.decompress(patch[control_end:diff_end])
+    extra = bz2.decompress(patch[diff_end:])
+    if len(control) % 24:
+        raise ValueError("Instruções do patch inválidas.")
+
+    result = bytearray()
+    old_position = diff_position = extra_position = 0
+    for position in range(0, len(control), 24):
+        add = decode_offset(control[position:position + 8])
+        copy = decode_offset(control[position + 8:position + 16])
+        seek = decode_offset(control[position + 16:position + 24])
+        add_end = diff_position + add
+        copy_end = extra_position + copy
+        if (
+            min(add, copy) < 0
+            or add_end > len(diff)
+            or copy_end > len(extra)
+            or len(result) + add + copy > size
+        ):
+            raise ValueError("Instrução do patch fora dos limites.")
+
+        delta = diff[diff_position:add_end]
+        # A especificação trata bytes fora do arquivo original como zero.
+        start = min(add, max(0, -old_position))
+        end = max(start, min(add, len(original) - old_position))
+        result.extend(delta[:start])
+        source = original[old_position + start:old_position + end]
+        result.extend((a + b) & 255 for a, b in zip(source, delta[start:end]))
+        result.extend(delta[end:])
+        result.extend(extra[extra_position:copy_end])
+        old_position += add + seek
+        diff_position, extra_position = add_end, copy_end
+
+    if len(result) != size or diff_position != len(diff) or extra_position != len(extra):
+        raise ValueError("O conteúdo do patch está incompleto.")
+    return result
+
+
+def stage_changes(game, staging, restore):
+    manifest = json.loads((PATCHES / "manifesto.json").read_text(encoding="utf-8"))
+    changes = []
+    for name in FILES:
+        target = game / name
+        data = target.read_bytes()
+        entry = manifest[name]
+        current = digest(data)
+        wanted = entry["original" if restore else "traduzido"]
+        if current == wanted:
+            continue
+        if current != entry["traduzido" if restore else "original"]:
+            raise ValueError(f"{target.name} não corresponde à versão compatível.")
+
+        backup = game / BACKUP / target.name
+        if backup.exists():
+            original = backup.read_bytes()
+            if digest(original) != entry["original"]:
+                raise ValueError(f"O backup de {target.name} não corresponde ao original.")
+        elif restore:
+            raise ValueError(f"Backup de {target.name} não encontrado.")
+        else:
+            original = data
+
+        rollback = staging / (target.name + ".anterior")
+        rollback.write_bytes(data)
+        output = staging / (target.name + ".novo")
+        if restore:
+            output.write_bytes(original)
+        else:
+            patch = (PATCHES / (target.name + ".bsdiff")).read_bytes()
+            output.write_bytes(apply_bsdiff(original, patch, entry["tamanho_traduzido"]))
+        if digest(output.read_bytes()) != wanted:
+            raise ValueError(f"Falha na verificação de {target.name}.")
+        changes.append((target, rollback, output, backup))
+    return changes
+
+
+def change_language(game, restore):
+    if not (game / "SimpleRockets2.exe").is_file():
+        raise ValueError("Selecione a pasta que contém o arquivo SimpleRockets2.exe.")
+    with TemporaryDirectory(prefix=".sr2-ptbr-", dir=game) as temporary:
+        staging = Path(temporary)
+        changes = stage_changes(game, staging, restore)
+        if not restore:
+            for _, rollback, _, backup in changes:
+                if not backup.exists():
+                    backup.parent.mkdir(exist_ok=True)
+                    staged_backup = staging / (backup.name + ".backup")
+                    shutil.copyfile(rollback, staged_backup)
+                    os.replace(staged_backup, backup)
+
+        replaced = []
+        try:
+            for target, rollback, output, _ in changes:
+                os.replace(output, target)
+                replaced.append((target, rollback))
+        except OSError:
+            for target, rollback in reversed(replaced):
+                os.replace(rollback, target)
+            raise
+
+    if not changes:
+        print("O jogo já está no idioma selecionado.")
+    else:
+        print("Idioma original restaurado." if restore else "Tradução PT-BR instalada.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pasta", type=Path, help="Pasta do SimpleRockets2.exe")
+    parser.add_argument("--restaurar", action="store_true", help="Volta para o idioma original")
+    arguments = parser.parse_args()
+    try:
+        change_language(arguments.pasta.resolve(), arguments.restaurar)
+    except (OSError, ValueError) as error:
+        print(f"Erro: {error}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
