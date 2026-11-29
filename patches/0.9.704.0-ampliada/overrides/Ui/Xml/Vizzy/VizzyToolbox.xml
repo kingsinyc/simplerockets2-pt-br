@@ -1,0 +1,647 @@
+﻿<VizzyToolbox>
+   <Colors>
+      <Color id="Instruction" color="#373737" />
+      <Color id="InstructionBlock" color="#3b99d8" />
+      <Color id="CraftInstruction" color="#373737" />
+      <Color id="CraftExpression" color="#373737" />
+      <Color id="Event" color="#db942e" />
+      <Color id="Operator" color="#2e80b7" />
+      <Color id="Input" color="#262626" />
+      <Color id="GlobalVariable" color="#00b200" />
+      <Color id="LocalVariable" color="#ffb200" />
+      <Color id="Constant" color="#262626" />
+      <Color id="Comment" color="#4E8C51" />
+      <Color id="CustomExpression" color="#8B34A9" />
+      <Color id="CustomInstruction" color="#8B34A9" />
+      <Color id="CallCustom" color="#DC77FF" />
+      <Color id="List" color="#555A87" />
+      <Color id="WidgetInstruction" color="#3b99d8" />
+      <Color id="WidgetExpression" color="#2e80b7" />
+   </Colors>
+   <Styles>
+      <Style id="repeat" color="InstructionBlock" format="repetir (0:ZeroOrMore) vezes" tooltip="Repete o bloco de código o número de vezes especificado." />
+      <Style id="for" color="InstructionBlock" format="para |i| de (0) até (1) em passos de (2)" tooltip="Repete do valor inicial ao valor final pelo passo definido e fornece uma variável local &#x27;i&#x27; com o valor atual." />
+      <Style id="while" color="InstructionBlock" format="enquanto {0}" tooltip="Repete o ciclo até a condição deixar de ser true." />
+      <Style id="wait-seconds" color="Instruction" format="esperar (0:ZeroOrMore) segundos" tooltip="Espera o número indicado de segundos. Uma espera no fim de um laço pode melhorar o desempenho." />
+      <Style id="wait-until" color="Instruction" format="esperar até {0}" tooltip="Aguarde até a condição ser true." />
+      <Style id="if" color="InstructionBlock" format="se {0} então" tooltip="Executa o código apenas se a condição for true." />
+      <Style id="else-if" color="InstructionBlock" format="senão, se {0} então" tooltip="Só é executado se os blocos &#x27;if/else if&#x27; anteriores forem falsos e esta condição for verdadeira. Deve seguir um bloco if ou else if." />
+      <Style id="else" color="InstructionBlock" format="senão" tooltip="só é executado se todos os blocos if/else if anteriores forem falsos. tem de seguir um bloco if ou else if." />
+      <Style id="display" color="Instruction" format="mostrar (0)" tooltip="Apresenta a mensagem no topo da tela." />
+      <Style id="log" color="Instruction" format="registrar (0)" tooltip="Registra a mensagem. Durante o voo, clique em Ver registro no inspetor da peça para ler as mensagens." />
+      <Style id="break" color="Event" format="sair do laço" tooltip="Sai de um ciclo WHILE ou REPEAT." />
+      <Style id="comment" color="Instruction" textColor="Comment" format="# (0)" tooltip="Esta instrução não é executada e pode ser usada para adicionar comentários ao programa para ajudar a explicar o seu funcionamento." />
+      <Style id="comment-text" color="Constant" textColor="Comment" tooltip="Instrução vazia que não é executada, permitindo adicionar comentários ao programa." />
+      <Style id="play-beep" color="Instruction" format="bip (0:ZeroOrMore) Hz, vol. (1:ZeroToOne), por (2:ZeroOrMore) s" tooltip="Reproduz um sinal sonoro com os parâmetros especificados." />
+      <Style id="note-frequency" color="Instruction" format="frequência de (0) na oitava (1:ZeroOrMore)" tooltip="Obtém a frequência da nota na oitava." />
+
+      <Style id="op-add" color="Operator" format="(0:Number) + (1:Number)" tooltip="Soma os números da esquerda e da direita e devolve o resultado." />
+      <Style id="op-sub" color="Operator" format="(0:Number) - (1:Number)" tooltip="Subtrai o número da direita ao número da esquerda e devolve o resultado." />
+      <Style id="op-div" color="Operator" format="(0:Number) / (1:Number)" tooltip="Divide o número da esquerda pelo número da direita e devolve o resultado." />
+      <Style id="op-mul" color="Operator" format="(0:Number) * (1:Number)" tooltip="Multiplica os números da esquerda e da direita e devolve o resultado." />
+      <Style id="op-exp" color="Operator" format="(0:Number) ^ (1:Number)" tooltip="Eleva o número da esquerda à potência indicada à direita." />
+      <Style id="op-mod" color="Operator" format="(0:Number) % (1:Number)" tooltip="Devolve o resto da divisão do número da esquerda pelo número da direita." />
+      <Style id="op-rand" color="Operator" format="aleatório de (0:Number) a (1:Number)" tooltip="Devolve um número aleatório entre os dois números." />
+      <Style id="op-atan-2" color="Operator" format="atan2 de (0) e (1)" tooltip="Devolve o ângulo em radianos entre o eixo x positivo e a semirreta até ao ponto." />
+      <Style id="op-min" color="Operator" format="mínimo de (0:Number) e (1:Number)" tooltip="Devolve o menor dos dois números." />
+      <Style id="op-max" color="Operator" format="máximo de (0:Number) e (1:Number)" tooltip="Devolve o maior dos dois números." />
+      <Style id="op-and" color="Operator" format="{0} e {1}" tooltip="Devolve true se ambos os lados forem true." />
+      <Style id="op-or" color="Operator" format="{0} ou {1}" tooltip="Devolve true se um dos lados for true." />
+      <Style id="op-not" color="Operator" format="não {0}" tooltip="Devolve verdadeiro se a condição for falsa. Devolve falso se a condição for verdadeira." />
+      <Style id="op-eq" color="Operator" format="(0:Number) = (1:Number)" tooltip="Devolve true se ambos os lados forem iguais." />
+      <Style id="op-lt" color="Operator" format="(0:Number) &lt; (1:Number)" tooltip="Devolve true se o número da esquerda for menor do que o da direita." />
+      <Style id="op-lte" color="Operator" format="(0:Number) &lt;= (1:Number)" tooltip="Devolve verdadeiro se o número da esquerda for menor ou igual ao da direita." />
+      <Style id="op-gt" color="Operator" format="(0:Number) &gt; (1:Number)" tooltip="Devolve true se o número da esquerda for maior do que o da direita." />
+      <Style id="op-gte" color="Operator" format="(0:Number) &gt;= (1:Number)" tooltip="Devolve verdadeiro se o número da esquerda for maior ou igual ao da direita." />
+      <Style id="op-math" color="Operator" format="[x] de (0:Number)" tooltip="Devolve o resultado da aplicação da função matemática ao número especificado. Funções como sin, cos e tan esperam que o ângulo esteja em radianos." />
+      <Style id="conditional" color="Operator" format="se (0) então (1) senão (2)" tooltip="Avalia a condição e devolve o resultado especificado." />
+      <Style id="vec" color="Operator" format="vec (0),(1),(2)" tooltip="Cria um vetor a partir das componentes x, y e z." />
+      <Style id="vec-op-1" color="Operator" format="(0) [op]" tooltip="Acede a informações de um vetor." />
+      <Style id="vec-op-2" color="Operator" format="(0) [op] (1)" tooltip="Devolve o resultado da operação entre os dois vetores." />
+      <Style id="vec-op-color" color="Operator" format="cor hex (0)" tooltip="Converte uma cor hexadecimal (por exemplo, #FF0000) num vetor de cor (por exemplo, 1,0,0)." />
+      <Style id="evaluate-expression" color="Operator" richText="true" format="&lt;color=#0f0&gt;f&lt;color=#f0f&gt;U&lt;color=#ff0&gt;N&lt;color=#f00&gt;k (0)" tooltip="Calcula uma expressão de entrada no contexto da peça. Intervalos irregulares podem afetar funções de tempo. Use um InputController e leia seu valor no Vizzy para obter resultados mais consistentes." />
+
+      <Style id="join" color="Operator" format="juntar " dynamicExpressionsSlots="true" tooltip="Devolve o resultado da concatenação de duas ou mais cadeias de texto." />
+      <Style id="letter" color="Operator" format="letra (0:OneOrMore) de (1)" tooltip="Devolve a letra na posição especificada." />
+      <Style id="substring" color="Operator" format="letras de (0:ZeroOrMore) a (1:ZeroOrMore) de (2)" tooltip="Devolve os caracteres do texto entre as posições inicial e final. Se for indicado 0 para o início/fim, será usado o início/fim do texto." />
+      <Style id="length" color="Operator" format="tamanho de (0)" tooltip="Devolve o comprimento da cadeia de texto." />
+      <Style id="contains" color="Operator" format="(0) contém (1)" tooltip="Devolve verdadeiro se o texto da esquerda contiver o texto da direita." />
+      <Style id="format" color="Operator" format="formatar " dynamicExpressionsSlots="true" tooltip="Formatação avançada com o método System.String do C#. Consulte a documentação da Microsoft para mais detalhes." />
+      <Style id="friendly" color="Operator" format="amigável [friendly] (0)" tooltip="Formata o valor de uma unidade especificada como texto fácil de ler." />
+
+      <Style id="activate-stage" color="Event" format="ativar estágio" tooltip="Ativa a próxima etapa do veículo." />
+      <Style id="set-input" color="CraftInstruction" format="definir [x] como (0:NegOneToPosOne)" tooltip="Define um controle do veículo com um valor entre -1 e 1. Para usar 65% de aceleração, defina o valor como 0,65." />
+      <Style id="set-heading" color="CraftInstruction" format="definir [x] do veículo como (0)" tooltip="Define a arfagem ou o rumo que o veículo deve manter." />
+      <Style id="set-target" color="CraftInstruction" format="definir alvo (0)" tooltip="Define o planeta ou veículo indicado como alvo atual do veículo." />
+      <Style id="set-ag" color="CraftInstruction" format="definir grupo de ativação (0:OneOrMore) como (1)" tooltip="Ativa o grupo quando o valor é verdadeiro e o desativa quando é falso." />
+      <Style id="lock-nav-sphere" color="CraftInstruction" format="bloquear rumo em [x]" tooltip="Bloqueia a esfera de navegação no indicador especificado." />
+      <Style id="lock-nav-sphere-vector" color="CraftInstruction" format="bloquear rumo no vetor (0)" tooltip="Bloqueia a esfera de navegação no vetor especificado, em coordenadas PCI." />
+      <Style id="set-time-mode" color="CraftInstruction" format="definir modo de tempo como [x]" tooltip="Define o modo de tempo atual do jogo." />
+      <Style id="set-camera" color="CraftInstruction" format="definir [x] da câmera como (0)" tooltip="Define a propriedade da câmera." />
+      <Style id="set-part" color="CraftInstruction" format="definir peça (0) [x] como (1)" tooltip="Define a propriedade da peça com o ID especificado." />
+      <Style id="switch-craft" color="CraftInstruction" format="mudar para o veículo (0:ZeroOrMore)" tooltip="Muda para o veículo com o ID especificado. Se o veículo estiver muito longe, este programa poderá deixar de ser executado." />
+
+      <Style id="prop-altitude" color="CraftExpression" format="altitude [x]" tooltip="Retorna a altitude em metros." />
+      <Style id="prop-orbit" color="CraftExpression" format="órbita [x]" tooltip="Retorna o parâmetro de órbita." />
+      <Style id="prop-atmosphere" color="CraftExpression" format="atmosfera [x]" tooltip="Devolve a propriedade de atmosfera." />
+      <Style id="prop-performance" color="CraftExpression" format="desempenho [x]" tooltip="Devolve a propriedade de desempenho do veículo." />
+      <Style id="prop-fuel" color="CraftExpression" format="combustível [x]" tooltip="Devolve o combustível restante." />
+      <Style id="prop-nav" color="CraftExpression" format="navegação [x]" tooltip="Devolve a propriedade de navegação especificada do veículo." />
+      <Style id="prop-velocity" color="CraftExpression" format="velocidade [x]" tooltip="Retorna a velocidade em m/s ou a aceleração em m/s²." />
+      <Style id="prop-input" color="CraftExpression" format="controle [x]" tooltip="Devolve o valor atual do veículo para a entrada especificada. O valor devolvido estará entre -1 e 1." />
+      <Style id="prop-misc" color="CraftExpression" format="diversos [x]" tooltip="Miscellanous properties." />
+      <Style id="prop-time" color="CraftExpression" format="tempo [x]" tooltip="Devolve o tempo especificado, em segundos." />
+      <Style id="prop-name" color="CraftExpression" format="nome de [x]" tooltip="Retorna o nome atual do item selecionado." />
+
+      <Style id="prop-mfd-widget" color="WidgetExpression" format="obter widget (0) [x]" tooltip="Devolve informações sobre o widget MFD com o nome especificado." />
+      <Style id="set-mfd-widget" color="WidgetInstruction" format="definir widget (0) [x] como (1)" tooltip="Define a propriedade do widget MFD com o nome especificado." />
+
+      <Style id="set-mfd-order-front" color="WidgetInstruction" format="colocar widget (0) à frente de (1)" tooltip="Traz o componente para a frente do alvo. Sem alvo, ele vai para a frente dos demais. Os componentes devem compartilhar o mesmo elemento pai." />
+      <Style id="set-mfd-order-back" color="WidgetInstruction" format="colocar widget (0) atrás de (1)" tooltip="Coloque o widget atrás do widget de destino ou atrás de todos os widgets se o widget de destino não existir. Nota: Os widgets têm de partilhar o mesmo elemento principal." />
+
+      <Style id="prop-mfd-sprite" color="WidgetExpression" format="obter sprite (0) [x]" tooltip="Devolve informações sobre o sprite MFD com o nome especificado." />
+      <Style id="set-mfd-sprite" color="WidgetInstruction" format="definir sprite (0) [x] como (1)" tooltip="Define a propriedade do widget de sprite MFD com o nome especificado." />
+
+      <Style id="set-mfd-navball" color="WidgetInstruction" format="definir esfera de navegação (0) [x] como (1)" tooltip="Define a propriedade do widget de esfera de navegação MFD com o nome especificado." />
+      <Style id="set-mfd-map" color="WidgetInstruction" format="definir mapa (0) [x] como (1)" tooltip="Define a propriedade do widget de mapa MFD com o nome especificado." />
+
+      <Style id="set-mfd-texture-setpixel" color="WidgetInstruction" format="definir pixel da textura (0) em x=(1), y=(2) como (3)" tooltip="Define o pixel na coordenada informada. As coordenadas começam em 1." />
+      <Style id="set-mfd-texture-initialize" color="WidgetInstruction" format="inicializar textura (0) com largura (1) e altura (2)" tooltip="Inicializa a textura com a largura e altura especificadas." />
+      <Style id="prop-mfd-texture-getpixel" color="WidgetInstruction" format="obter píxel da textura (0) em x=(1), y=(2)" tooltip="Obtém o píxel nas coordenadas especificadas. Nota: as coordenadas começam em 1, não em 0." />
+
+      <Style id="prop-mfd-gauge" color="WidgetExpression" format="obter indicador (0) [x]" tooltip="Devolve informações sobre o indicador MFD com o nome especificado." />
+      <Style id="set-mfd-gauge" color="WidgetInstruction" format="definir indicador (0) [x] como (1)" tooltip="Define a propriedade do widget de indicador MFD com o nome especificado." />
+
+      <Style id="set-mfd-line-points" color="WidgetInstruction" format="definir linha (0) de (1) a (2)" tooltip="Define o widget de linha para ligar o primeiro ponto ao segundo." />
+      <Style id="set-mfd-line" color="WidgetInstruction" format="definir linha (0) [x] como (1)" tooltip="Define a propriedade do widget de linha." />
+
+      <Style id="prop-mfd-pos" color="WidgetExpression" format="converter (1) [x] para (0)" tooltip="Converte um vetor de posição entre as coordenadas locais do componente e as coordenadas globais da tela." />
+
+      <Style id="prop-mfd-event" color="WidgetExpression" format="get widget (0) [x] message" tooltip="Obtém o nome da mensagem a transmitir quando o widget recebe a entrada." />
+      <Style id="set-mfd-event" color="WidgetInstruction" format="definir widget (0) para transmitir (1) em [x] com dados (2)" tooltip="Define o nome da mensagem enviada quando o componente recebe uma entrada. A lista da mensagem contém os dados informados, o nome do componente e a posição local da entrada." />
+
+      <Style id="prop-mfd-label" color="WidgetExpression" format="obter etiqueta (0) [x]" tooltip="Devolve informações sobre o widget de etiqueta MFD com o nome especificado." />
+      <Style id="set-mfd-label" color="WidgetInstruction" format="definir etiqueta (0) [x] como (1)" tooltip="Define a propriedade do widget de texto MFD com o nome especificado." />
+      <Style id="set-mfd-alignment" color="WidgetInstruction" format="definir alinhamento da etiqueta (0) como [x]" tooltip="Define o alinhamento do texto da etiqueta." />
+      <Style id="set-mfd-anchor" color="WidgetInstruction" format="definir âncora do widget (0) como [x]" tooltip="Define onde o widget é ancorado ao elemento-pai." />
+      <Style id="create-mfd-widget" color="WidgetInstruction" format="criar widget [x] chamado (0)" tooltip="Cria o widget MFD do tipo indicado com o nome especificado." />
+      <Style id="destroy-mfd-widget" color="WidgetInstruction" format="destruir widget chamado (0)" tooltip="Destrói o widget MFD com o nome especificado." />
+      <Style id="destroy-all-mfd-widgets" color="WidgetInstruction" format="destruir todos widgets" tooltip="Remove todos os componentes da tela multifunções." />
+
+      <Style id="activation-group" color="CraftExpression" format="grupo de ativação (0:OneOrMore)" tooltip="Retorna verdadeiro quando o grupo de ativação está ativo." />
+      <Style id="planet-to-lat-long-agl" color="CraftInstruction" format="converter (0) em latitude/longitude/AGL" tooltip="Converte o vetor de posição num vetor de (latitude, longitude, AGL)." />
+      <Style id="planet-to-position" color="CraftInstruction" format="converter (0) em posição" tooltip="Converte o vetor de (latitude, longitude, AGL) num vetor de posição." />
+      <Style id="planet" color="CraftInstruction" format="planeta (0) [x]" tooltip="Obtém uma propriedade do planeta especificado." />
+      <Style id="terrain-query" color="CraftInstruction" format="obter terreno [x] em lat./long. (0)" tooltip="Obtém informações sobre o terreno do planeta atual no vetor (latitude, longitude, 0) especificado. O componente z do vetor não é utilizado." />
+      <Style id="part" color="CraftInstruction" format="peça (0:ZeroOrMore) [x]" tooltip="Obtém uma propriedade da peça com o ID especificado." />
+      <Style id="part-id" color="CraftInstruction" format="ID da peça de (0)" tooltip="O ID da primeira peça encontrada com o nome especificado ou -1 se nenhuma for encontrada." />
+      <Style id="part-transform" color="CraftInstruction" format="peça (0) [x] (1)" tooltip="Converte o vetor entre coordenadas locais e PCI." />
+
+      <Style id="craft" color="CraftInstruction" format="veículo (0:ZeroOrMore) [x]" tooltip="Obtém uma propriedade do veículo com o ID especificado." />
+      <Style id="craft-id" color="CraftInstruction" format="ID do veículo de (0)" tooltip="Retorna o ID do primeiro veículo com o nome informado, ou -1 se não encontrar nenhum. Com o nome vazio, retorna o ID do veículo que executa o programa." />
+
+      <Style id="true" color="Operator" format="verdadeiro" tooltip="Valor constante para verdadeiro." />
+      <Style id="false" color="Operator" format="falso" tooltip="Valor constante para falso." />
+
+      <Style id="flight-start" color="Event" format="ao iniciar" tooltip="Evento chamado quando o veículo entra no cenário de voo pela primeira vez." />
+      <Style id="part-collision" color="Event" format="quando |part| colidir com |other| a |velocity| com impulso |impulse|" tooltip="Evento chamado quando uma peça do veículo colide com outro objeto." />
+      <Style id="part-explode" color="Event" format="quando |part| explodir" tooltip="Evento chamado quando uma peça do veículo explode." />
+      <Style id="craft-docked" color="Event" format="quando |craftA| e |craftB| acoplarem" tooltip="Evento chamado quando este veículo acopla a outro veículo. NOTA: os IDs das peças podem mudar após o acoplamento." />
+      <Style id="change-soi" color="Event" format="ao entrar na esfera de influência de |planet|" tooltip="Evento chamado quando o veículo entra na esfera de influência de um planeta." />
+      <Style id="receive-msg" color="Event" format="ao receber (0) com |data|" tooltip="Chamado quando o programa de voo recebe uma mensagem, com os respetivos dados definidos para o valor transmitido." />
+      <Style id="broadcast-msg" color="Instruction" format="transmitir (0) com dados (1)" tooltip="Envia uma mensagem com os dados especificados para todos os eventos de receção de mensagem correspondentes neste programa." />
+      <Style id="broadcast-msg-craft" color="Instruction" format="transmitir (0) com dados (1) ao veículo" tooltip="Envia uma mensagem com os dados especificados para todos os eventos de receção de mensagem correspondentes neste veículo." />
+
+      <Style id="set-variable" color="Instruction" format="definir variável (0) como (1)" tooltip="Define o valor da variável." />
+      <Style id="change-variable" color="Instruction" format="alterar variável (0) em (1)" tooltip="Altera o valor da variável numérica pela quantidade especificada." />
+      <Style id="global-variable" color="GlobalVariable" format="" tooltip="Variável cujo valor pode mudar." />
+      <Style id="local-variable" color="LocalVariable" format="" tooltip="Variável cujo valor pode mudar." />
+      <Style id="list-variable" color="List" format="" tooltip="Variável que pode conter uma lista de itens." />
+      <Style id="user-input" color="Instruction" format="definir variável (0) como entrada do usuário (1)" tooltip="Define o valor da variável como o texto recebido numa caixa de entrada apresentada ao usuário com a mensagem especificada." />
+
+      <Style id="list-init" color="List" format="definir lista (0) como (1)" tooltip="Inicializa a lista com um conjunto de valores separados por vírgulas." />
+      <Style id="list-add" color="List" format="adicionar (1) a (0)" tooltip="Adiciona o item ao fim da lista." />
+      <Style id="list-insert" color="List" format="inserir (1) em (2:OneOrMore) na lista (0)" tooltip="Insere o item no índice indicado da lista. O índice 1 corresponde ao primeiro item da lista." />
+      <Style id="list-remove" color="List" format="remover (1:OneOrMore) de (0)" tooltip="Remove o item no índice indicado da lista. O índice 1 corresponde ao primeiro item da lista." />
+      <Style id="list-set" color="List" format="definir (2:OneOrMore) na lista (0) como (1)" tooltip="Substitui o item no índice informado se ele existir. A lista começa no índice 1." />
+      <Style id="list-clear" color="List" format="remover tudo de (0)" tooltip="Remove todos os itens da lista." />
+      <Style id="list-sort" color="List" format="ordenar (0)" tooltip="Ordena os itens da lista por ordem crescente." />
+      <Style id="list-reverse" color="List" format="inverter (0)" tooltip="Inverte a ordem dos itens da lista." />
+
+      <Style id="list-create" color="List" format="criar lista a partir de (0)" tooltip="Cria uma nova lista a partir de valores separados por vírgulas." />
+      <Style id="list-get" color="List" format="item (1:OneOrMore) em (0)" tooltip="Obtém o item da lista no índice indicado. O índice 1 corresponde ao primeiro item da lista." />
+      <Style id="list-length" color="List" format="tamanho de (0)" tooltip="Devolve o comprimento da lista." />
+      <Style id="list-index" color="List" format="índice de (1) na lista (0)" tooltip="Retorna o índice do item na lista, ou 0 se ele não estiver presente. O primeiro item tem índice 1." />
+
+      <Style id="constant" color="Constant" />
+      <Style id="text" color="Constant" />
+      <Style id="list" color="Constant" />
+
+      <Style id="custom-expression" color="CustomExpression" format="" tooltip="" />
+      <Style id="custom-instruction" color="CustomInstruction" format="" tooltip="" />
+
+      <Style id="call-custom-expression" color="CraftInstruction" textColor="CallCustom" format="" tooltip="" />
+      <Style id="call-custom-instruction" color="CraftInstruction" textColor="CallCustom" format="" tooltip="" />
+   </Styles>
+   <Categories>
+      <Category name="Fluxo do programa" icon="Ui/Vizzy/ToolboxIconFlow">
+         <WaitSeconds style="wait-seconds">
+            <Constant number="1" />
+         </WaitSeconds>
+         <WaitUntil style="wait-until">
+            <Constant bool="false" />
+         </WaitUntil>
+         <Repeat style="repeat">
+            <Constant number="10" />
+         </Repeat>
+         <While style="while">
+            <Constant bool="true" />
+         </While>
+         <For style="for">
+            <Constant number="1" />
+            <Constant number="10" />
+            <Constant number="1" />
+         </For>
+         <If style="if">
+            <Constant bool="false" />
+         </If>
+         <ElseIf style="else-if">
+            <Constant bool="false" />
+         </ElseIf>
+         <ElseIf style="else">
+            <Constant bool="true" />
+         </ElseIf>
+         <DisplayMessage style="display">
+            <Constant text="text" />
+            <Constant number="7" />
+         </DisplayMessage>
+         <LogMessage style="log">
+            <Constant text="text" />
+         </LogMessage>
+         <Break style="break" />
+         <Comment style="comment">
+            <Constant text="Comment Text" style="comment-text" canReplace="false" />
+         </Comment>
+      </Category>
+      <Category name="Operadores" icon="Ui/Vizzy/ToolboxIconOperators">
+         <BinaryOp style="op-add" op="+">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-sub" op="-">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-div" op="/">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-mul" op="*">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-exp" op="^">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-mod" op="%">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-rand" op="rand">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-min" op="min">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BinaryOp style="op-max" op="max">
+            <Constant number="0" />
+            <Constant number="0" />
+         </BinaryOp>
+         <BoolOp style="op-and" op="and">
+            <Constant bool="false" />
+            <Constant bool="false" />
+         </BoolOp>
+         <BoolOp style="op-or" op="or">
+            <Constant bool="false" />
+            <Constant bool="false" />
+         </BoolOp>
+         <Not style="op-not">
+            <Constant bool="false" />
+         </Not>
+         <Comparison style="op-eq" op="=">
+            <Constant number="0" />
+            <Constant number="0" />
+         </Comparison>
+         <Comparison style="op-lt" op="l">
+            <Constant number="0" />
+            <Constant number="0" />
+         </Comparison>
+         <Comparison style="op-lte" op="le">
+            <Constant number="0" />
+            <Constant number="0" />
+         </Comparison>
+         <Comparison style="op-gt" op="g">
+            <Constant number="0" />
+            <Constant number="0" />
+         </Comparison>
+         <Comparison style="op-gte" op="ge">
+            <Constant number="0" />
+            <Constant number="0" />
+         </Comparison>
+         <MathFunction style="op-math" function="abs">
+            <Constant number="0" />
+         </MathFunction>
+         <BinaryOp style="op-atan-2" op="atan2">
+            <Constant text="y" />
+            <Constant text="x" />
+         </BinaryOp>
+         <Conditional style="conditional">
+            <Constant bool="false" />
+            <Constant number="0" />
+            <Constant number="0" />
+         </Conditional>
+         <StringOp op="join" style="join">
+            <Constant text="alpha" />
+            <Constant text="bravo" />
+         </StringOp>
+         <StringOp op="length" style="length">
+            <Constant text="alpha" />
+         </StringOp>
+         <StringOp op="letter" style="letter">
+            <Constant number="1" />
+            <Constant text="alpha" />
+         </StringOp>
+         <StringOp op="substring" style="substring">
+            <Constant number="2" />
+            <Constant number="4" />
+            <Constant text="alpha" />
+         </StringOp>
+         <StringOp op="contains" style="contains">
+            <Constant text="alpha" />
+            <Constant text="a" />
+         </StringOp>
+         <StringOp op="format" style="format">
+            <Constant text="{0:n1}" />
+            <Constant text="10000.99" />
+         </StringOp>
+         <StringOp op="friendly" style="friendly" subOp="distance">
+            <Constant number="0" />
+         </StringOp>
+         <Vector style="vec">
+            <Constant number="0" />
+            <Constant number="0" />
+            <Constant number="0" />
+         </Vector>
+         <VectorOp style="vec-op-1" op="length">
+            <Constant vector="0,0,0" />
+         </VectorOp>
+         <VectorOp style="vec-op-2" op="dot">
+            <Constant vector="0,0,0" />
+            <Constant vector="0,0,0" />
+         </VectorOp>
+         <EvaluateExpression style="evaluate-expression">
+            <Constant text="" />
+         </EvaluateExpression>
+         <Constant style="true" bool="true" />
+         <Constant style="false" bool="false" />
+      </Category>
+      <Category name="Comandos do veículo" icon="Ui/Vizzy/ToolboxIconCraft">
+         <ActivateStage style="activate-stage" />
+         <SetInput style="set-input" input="throttle">
+            <Constant number="0" />
+         </SetInput>
+         <SetTargetHeading style="set-heading">
+            <Constant number="0" />
+         </SetTargetHeading>
+         <SetTarget style="set-target">
+            <Constant text="name" />
+         </SetTarget>
+         <SetActivationGroup style="set-ag">
+            <Constant number="1" />
+            <Constant bool="true" />
+         </SetActivationGroup>
+         <LockNavSphere style="lock-nav-sphere">
+         </LockNavSphere>
+         <LockNavSphere style="lock-nav-sphere-vector" indicatorType="Vector">
+            <Constant vector="0,0,1" />
+         </LockNavSphere>
+         <SetTimeMode style="set-time-mode" mode="Normal" />
+         <SetCameraProperty style="set-camera" property="zoom">
+            <Constant number="100" />
+         </SetCameraProperty>
+         <SetCraftProperty style="set-part" property="Part.SetActivated">
+            <Constant number="0" />
+            <Constant number="0" />
+         </SetCraftProperty>
+         <SwitchCraft style="switch-craft">
+            <Constant number="0" />
+         </SwitchCraft>
+         <SetCraftProperty style="play-beep" property="Sound.Beep">
+            <Constant number="1000" />
+            <Constant number="1" />
+            <Constant number="2" />
+         </SetCraftProperty>
+         <CraftProperty style="note-frequency" property="Sound.Frequency">
+            <Constant text="C#" />
+            <Constant number="3" />
+         </CraftProperty>
+      </Category>
+      <Category name="Dados do veículo" icon="Ui/Vizzy/ToolboxIconExpressions">
+         <CraftProperty style="prop-altitude" property="Altitude.AGL" />
+         <CraftProperty style="prop-orbit" property="Orbit.Apoapsis" />
+         <CraftProperty style="prop-atmosphere" property="Atmosphere.AirDensity" />
+         <CraftProperty style="prop-performance" property="Performance.Mass" />
+         <CraftProperty style="prop-fuel" property="Fuel.FuelInStage" />
+         <CraftProperty style="prop-nav" property="Nav.Position" />
+         <CraftProperty style="prop-velocity" property="Vel.OrbitVelocity" />
+         <CraftProperty style="prop-input" property="Input.Throttle" />
+         <CraftProperty style="prop-misc" property="Misc.Grounded" />
+         <CraftProperty style="prop-time" property="Time.TimeSinceLaunch" />
+         <CraftProperty style="prop-name" property="Name.Craft" />
+         <ActivationGroup style="activation-group">
+            <Constant number="1" />
+         </ActivationGroup>
+         <Planet style="planet-to-lat-long-agl" op="toLatLongAgl">
+            <Constant vector="0,0,0" />
+         </Planet>
+         <Planet style="planet-to-position" op="toPosition">
+            <Constant vector="0,0,0" />
+         </Planet>
+         <CraftProperty style="terrain-query" property="Terrain.Height">
+            <Constant vector="0,0,0" />
+         </CraftProperty>
+         <Planet style="planet" op="radius">
+            <Constant text="Droo" />
+         </Planet>
+         <CraftProperty style="part" property="Part.Activated">
+            <Constant number="0" />
+         </CraftProperty>
+         <CraftProperty style="part-id" property="Part.NameToID">
+            <Constant text="PartName" />
+         </CraftProperty>
+         <CraftProperty style="part-transform" property="Part.LocalToPci">
+            <Constant number="0" />
+            <Constant vector="0,0,0" />
+         </CraftProperty>
+         <CraftProperty style="craft" property="Craft.Position">
+            <Constant number="0" />
+         </CraftProperty>
+         <CraftProperty style="craft-id" property="Craft.NameToID">
+            <Constant text="CraftName" />
+         </CraftProperty>
+         <Constant style="true" bool="true" />
+         <Constant style="false" bool="false" />
+      </Category>
+      <Category name="Eventos" icon="Ui/Vizzy/ToolboxIconEvents">
+         <Event style="flight-start" event="FlightStart" />
+         <Event style="part-collision" event="PartCollision" />
+         <Event style="part-explode" event="PartExplode" />
+         <Event style="craft-docked" event="Docked" />
+         <Event style="change-soi" event="ChangeSoi" />
+         <Event style="receive-msg" event="ReceiveMessage">
+            <Constant text="message" canReplace="false" />
+         </Event>
+         <BroadcastMessage style="broadcast-msg">
+            <Constant text="message" />
+            <Constant number="0" />
+         </BroadcastMessage>
+         <BroadcastMessage style="broadcast-msg-craft" local="false">
+            <Constant text="message" />
+            <Constant number="0" />
+         </BroadcastMessage>
+      </Category>
+      <Category name="Variables" icon="Ui/Vizzy/ToolboxIconVariables">
+         <SetVariable style="set-variable">
+            <Constant text="" />
+            <Constant number="0" />
+         </SetVariable>
+         <ChangeVariable style="change-variable">
+            <Constant text="" />
+            <Constant number="0" />
+         </ChangeVariable>
+         <UserInput style="user-input">
+            <Constant text="" />
+            <Constant text="Message Text..." />
+         </UserInput>
+      </Category>
+      <Category name="Lists" icon="Ui/Vizzy/ToolboxIconLists">
+         <SetList op="add" style="list-add">
+            <Constant text="" />
+            <Constant text="item" />
+         </SetList>
+         <SetList op="insert" style="list-insert">
+            <Constant text="" />
+            <Constant text="item" />
+            <Constant number="1" />
+         </SetList>
+         <SetList op="remove" style="list-remove">
+            <Constant text="" />
+            <Constant number="1" />
+         </SetList>
+         <SetList op="set" style="list-set">
+            <Constant text="" />
+            <Constant text="item" />
+            <Constant number="1" />
+         </SetList>
+         <SetList op="clear" style="list-clear">
+            <Constant text="" />
+         </SetList>
+         <SetList op="sort" style="list-sort">
+            <Constant text="" />
+         </SetList>
+         <SetList op="reverse" style="list-reverse">
+            <Constant text="" />
+         </SetList>
+         <SetVariable style="list-init">
+            <Constant text="" />
+            <ListOp op="create" style="list-create">
+               <Constant text="a,b,c" />
+            </ListOp>
+         </SetVariable>
+
+         <ListOp op="get" style="list-get">
+            <Constant text="" />
+            <Constant number="1" />
+         </ListOp>
+         <ListOp op="length" style="list-length">
+            <Constant text="" />
+         </ListOp>
+         <ListOp op="index" style="list-index">
+            <Constant text="" />
+            <Constant text="item" />
+         </ListOp>
+      </Category>
+      <Category name="Custom Expressions" icon="Ui/Vizzy/ToolboxIconCustomExpressions">
+      </Category>
+      <Category name="Custom Instructions" icon="Ui/Vizzy/ToolboxIconCustomInstructions">
+      </Category>
+      <Category name="Multi-function Display" icon="Ui/Vizzy/ToolboxIconMfd">
+         <SetCraftProperty style="create-mfd-widget" property="Mfd.Create.Label">
+            <Constant text="name" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-widget" property="Mfd.SetPosition">
+            <Constant text="name" />
+            <Constant text="" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-anchor" property="Mfd.Widget.SetAnchor.Center">
+            <Constant text="name" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-label" property="Mfd.Label.SetText">
+            <Constant text="name" />
+            <Constant text="" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-alignment" property="Mfd.Label.SetAlignment.Center">
+            <Constant text="name" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-texture-initialize" property="Mfd.Texture.Initialize">
+            <Constant text="name" />
+            <Constant number="0" />
+            <Constant number="0" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-texture-setpixel" property="Mfd.Texture.SetPixel">
+            <Constant text="name" />
+            <Constant number="1" />
+            <Constant number="1" />
+            <Constant vector="0,0,0" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-sprite" property="Mfd.Sprite.SetFillAmount">
+            <Constant text="name" />
+            <Constant text="" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-gauge" property="Mfd.Gauge.SetValue">
+            <Constant text="name" />
+            <Constant text="" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-line" property="Mfd.Line.SetThickness">
+            <Constant text="name" />
+            <Constant number="0.5" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-line-points" property="Mfd.Line.SetLinePoints">
+            <Constant text="name" />
+            <Constant text="0,0" />
+            <Constant text="1,1" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-navball" property="Mfd.Navball.TopColor">
+            <Constant text="name" />
+            <Constant text="" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-map" property="Mfd.Map.NorthUp">
+            <Constant text="name" />
+            <Constant style="true" bool="true" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-order-front" property="Mfd.Order.SendToFront">
+            <Constant text="name" />
+            <Constant text="target" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-order-back" property="Mfd.Order.SendToBack">
+            <Constant text="name" />
+            <Constant text="target" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="set-mfd-event" property="Mfd.Event.SetPointerClick">
+            <Constant text="name" />
+            <Constant text="message" />
+            <Constant text="data" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="destroy-mfd-widget" property="Mfd.Destroy">
+            <Constant text="name" />
+         </SetCraftProperty>
+
+         <SetCraftProperty style="destroy-all-mfd-widgets" property="Mfd.Destroy.All">
+         </SetCraftProperty>
+
+         <CraftProperty style="prop-mfd-widget" property="Mfd.Position">
+            <Constant text="name" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-label" property="Mfd.Label.Text">
+            <Constant text="name" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-sprite" property="Mfd.Sprite.FillAmount">
+            <Constant text="name" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-gauge" property="Mfd.Gauge.Value">
+            <Constant text="name" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-texture-getpixel" property="Mfd.Texture.GetPixel">
+            <Constant text="name" />
+            <Constant number="1" />
+            <Constant number="1" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-pos" property="Mfd.LocaltoDisplay">
+            <Constant text="name" />
+            <Constant text="0,0" />
+         </CraftProperty>
+
+         <CraftProperty style="prop-mfd-event" property="Mfd.Event.PointerClick">
+            <Constant text="name" />
+         </CraftProperty>
+
+         <VectorOp style="vec-op-color" op="hex">
+            <Constant text="#FF0000" />
+         </VectorOp>
+      </Category>   
+   </Categories>
+</VizzyToolbox>

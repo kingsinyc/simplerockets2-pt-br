@@ -1,0 +1,40 @@
+<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+   <Include path="Ui/Xml/Styles.xml" />
+   <Defaults>
+      <Panel class="column-left" width="50%" rectAlignment="MiddleLeft" />
+      <Panel class="column-right" width="50%" rectAlignment="MiddleRight" padding="10 10 0 0" />
+      
+      <TextMeshPro class="node-instruction:node-header" text="CRIAR INSTRUÇÃO" />
+      <TextMeshPro class="node-instruction:node-description" text="Uma instrução personalizada executa uma sequência de blocos quando chamada e funciona como um procedimento." />
+      <TextMeshPro class="node-instruction:node-description-ext" text="O bloco de definição aparece no programa para você escolher as instruções a executar. Um segundo bloco aparece no painel de instruções personalizadas, à esquerda, e serve para chamar a sequência." />
+
+      <TextMeshPro class="node-expression:node-header" text="CRIAR EXPRESSÃO" />
+      <TextMeshPro class="node-expression:node-description" text="Uma expressão personalizada combina expressões e devolve um valor, como uma função." />
+      <TextMeshPro class="node-expression:node-description-ext" text="O bloco de definição aparece no programa para você escolher o valor retornado. Use o bloco do painel de expressões personalizadas, à esquerda, para chamar a expressão." />
+   </Defaults>
+
+   <Panel id="panel" showAnimation="FadeIn" animationDuration="0.1" class="dialog-background">
+      <VerticalLayout class="panel border" width="640" contentSizeFitter="vertical" spacing="10" padding="20">
+         <TextMeshPro class="text-header node-header" />
+         <TextMeshPro class="node-description label" />
+         <TextMeshPro class="node-description-ext label" />
+         <Panel id="node-panel" preferredHeight="80" color="DarkPanel">
+         </Panel>
+
+         <HorizontalLayout preferredHeight="40" spacing="10">
+            <Button class="btn" onClick="OnCancelButtonClicked();">
+               <TextMeshPro text="CANCELAR" />
+            </Button>
+            <Button class="btn" onClick="OnAddTextButtonClicked();">
+               <TextMeshPro text="Adicionar Texto" />
+            </Button>
+            <Button class="btn" onClick="OnAddParameterButtonClicked();">
+               <TextMeshPro text="Adic. Parâmetro" />
+            </Button>
+            <Button class="btn btn-primary" onClick="OnCreateButtonClicked();">
+               <TextMeshPro text="CRIAR" />
+            </Button>
+         </HorizontalLayout>
+      </VerticalLayout>
+   </Panel>
+</XmlLayout>
