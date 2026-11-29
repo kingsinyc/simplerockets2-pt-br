@@ -5,21 +5,28 @@
       "tamanho": 15872
     },
     "SimpleRockets2_Data/resources.assets": {
-      "sha256": "49d6e90d9787acbf6a969b465036a8be6d97f472a7dba528ae2c7cf04e2912a7",
-      "tamanho": 41950792
+      "sha256": "79d1eb4bf539c30813399c91fd6347c440a87a41900c50a596180ab593915da5",
+      "tamanho": 41958588,
+      "anteriores": [
+        "49d6e90d9787acbf6a969b465036a8be6d97f472a7dba528ae2c7cf04e2912a7"
+      ]
     },
     "SimpleRockets2_Data/Managed/SimpleRockets2.dll": {
-      "sha256": "cb1bccc0aad1da3a7143d375a6da5b09cac2d936c28113c9660f6374abd014f7",
-      "tamanho": 6495232,
+      "sha256": "5560a68e6472f5537527894ccee7a54ced7bb8582094f21ca293c1143f120625",
+      "tamanho": 7179776,
       "anteriores": [
         "720fbd6938092a33feafbb8354ff8d7721b51cf5f4fe3534fdd0d62f224b1211",
         "e9cb627ca140e5bd773a71cfc400630b2db8f17462f1a9bc0147b8e7acac78d6",
-        "ac9638f0212f7f66e237b74c7dd96e6d0d3d7df3c5e0aa2177ad3e1ac08d4265"
+        "ac9638f0212f7f66e237b74c7dd96e6d0d3d7df3c5e0aa2177ad3e1ac08d4265",
+        "cb1bccc0aad1da3a7143d375a6da5b09cac2d936c28113c9660f6374abd014f7"
       ]
     },
     "SimpleRockets2_Data/Managed/ModApi.dll": {
-      "sha256": "678b52fbce8ff61ff404c6575c69265575b8362bc373238335fe12f5535f6be1",
-      "tamanho": 3026944
+      "sha256": "5893ab6ec3763cbcf249879bd3e786d7e3b30d964aef288e468a88ef5ce4219e",
+      "tamanho": 3203072,
+      "anteriores": [
+        "678b52fbce8ff61ff404c6575c69265575b8362bc373238335fe12f5535f6be1"
+      ]
     }
   },
   "overrides": {

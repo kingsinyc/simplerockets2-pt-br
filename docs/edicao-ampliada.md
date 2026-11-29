@@ -4,7 +4,7 @@ Esta edição serve para **SimpleRockets 2 v0.9.704.0 no Windows**. Ela abre em 
 
 ## Instalar
 
-1. Feche todas as janelas do jogo e extraia o arquivo `SimpleRockets2-0.9.704.0-PT-BR-Ampliada.zip`. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.1).
+1. Feche todas as janelas do jogo e extraia o arquivo `SimpleRockets2-0.9.704.0-PT-BR-Ampliada.zip`. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.2).
 2. Abra a pasta extraída e digite `powershell` na barra de endereço do Explorador. Confira se o Python 3 está disponível executando `py -3 --version`. Se ele estiver disponível como `python`, use esse comando nos exemplos.
 3. Execute o comando abaixo com o caminho da pasta que contém `SimpleRockets2.exe`.
 
@@ -13,8 +13,9 @@ Esta edição serve para **SimpleRockets 2 v0.9.704.0 no Windows**. Ela abre em 
    ```
 
 4. Abra o jogo. Na abertura, confira **Créditos**. No menu, confira **Nome** e **Preço de decolagem**. No Vizzy, abra a categoria **Comandos do veículo** e confira os campos **Acelerador** e **Arfagem**. No **Tutorial de voo**, confira as instruções em português e o estado **Pausado**.
+5. No editor, selecione a cápsula e abra **Propriedades da peça**. Confira **Compartimento da tripulação**, **Escala da cápsula**, **Comando**, **Piloto automático** e **Giroscópio**.
 
-O mesmo comando serve para migrar da edição otimizada ou estendida. O aplicador valida os hashes dos arquivos instalados e usa o backup original quando precisa reconstruir um arquivo. Faça a migração com o jogo fechado.
+O mesmo comando atualiza a edição ampliada anterior e migra da edição otimizada ou estendida. O aplicador valida os hashes dos arquivos instalados e usa o backup original quando precisa reconstruir um arquivo. Faça a migração com o jogo fechado.
 
 ## Começar do zero
 
@@ -32,7 +33,7 @@ A instalação normal do patch usa o perfil existente e conserva os mundos, os v
 | `level2` | O rótulo **Créditos** da tela inicial. |
 | `UserInterface/Overrides` | XML de menus e painéis carregados pelo próprio jogo. |
 
-O REA foi usado para inspecionar os arquivos .NET. O patch localiza **1.068 ocorrências** na `SimpleRockets2.dll` e **333** na `ModApi.dll`. Os textos aprovados foram acrescentados ao heap de strings de usuário (`#US`), e as instruções que carregam esses textos receberam referências novas. A comparação estática verificou os códigos das instruções e os demais operandos. As chaves usadas por programas do Vizzy, como `Input.Throttle`, continuam no formato do jogo. [Projeto REA](https://github.com/morluto/rea).
+O REA foi usado para inspecionar os arquivos .NET. O patch localiza **1.071 ocorrências** na `SimpleRockets2.dll` e **333** na `ModApi.dll`. Os textos aprovados foram acrescentados ao heap de strings de usuário (`#US`), e as instruções que carregam esses textos receberam referências novas. A revisão do painel de peças também localiza os atributos que fornecem títulos, rótulos e dicas ao editor. O formatador dos seletores mostra valores como **Foguete** e **Nenhum** em português e mantém os valores internos originais. As chaves usadas por programas do Vizzy, como `Input.Throttle`, continuam no formato do jogo. [Projeto REA](https://github.com/morluto/rea).
 
 Alguns nomes próprios, abreviações, textos de mods e rótulos usados como chaves internas podem aparecer em inglês. A edição ampliada tem uma revisão própria. As medições publicadas para a edição otimizada se referem àquela edição. [Guia da edição otimizada](edicao-otimizada.md#teste-de-desempenho).
 

@@ -17,7 +17,7 @@ Para ter mais telas em português na **0.9.704.0**, use a edição ampliada. A e
 
 1. Feche o jogo, inclusive outras cópias abertas.
 2. Instale o **Python 3** se precisar. O aplicador usa a biblioteca padrão. [Python para Windows](https://www.python.org/downloads/windows/).
-3. Baixe e extraia o ZIP da edição escolhida. Todas as edições também estão no ZIP da branch **main**, em **Code → Download ZIP**. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.1) · [Release da edição otimizada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-otimizada.1).
+3. Baixe e extraia o ZIP da edição escolhida. Todas as edições também estão no ZIP da branch **main**, em **Code → Download ZIP**. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.2) · [Release da edição otimizada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-otimizada.1).
 4. Abra a pasta extraída e digite `powershell` na barra de endereço do Explorador para abrir o terminal nessa pasta.
 5. Localize a pasta que contém `SimpleRockets2.exe` e substitua `C:\Games\SimpleRockets 2` pelo seu caminho nos comandos. Mantenha as aspas.
 
