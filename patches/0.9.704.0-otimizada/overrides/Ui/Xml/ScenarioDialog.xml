@@ -1,0 +1,24 @@
+<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+    <Include path="Ui/Xml/Styles.xml" />
+    <Defaults>
+        <Panel class="column-left" width="50%" rectAlignment="MiddleLeft" />
+        <Panel class="column-right" width="50%" rectAlignment="MiddleRight" padding="10 10 0 0" />
+    </Defaults>
+
+    <Panel id="panel" showAnimation="FadeIn" animationDuration="0.1" class="dialog-background">
+        <VerticalLayout class="panel border" width="450" contentSizeFitter="vertical" spacing="10" padding="20">
+            <TextMeshPro class="text-header" text="CARREGAR CENÁRIO" />
+            <VerticalLayout color="DarkPanel" childForceExpandHeight="false" childForceExpandWidth="true" contentSizeFitter="vertical" childAlignment="UpperCenter" pivot="0 1" spacing="20" padding="20" rectAlignment="UpperCenter">
+                <Button id="template-row" class="btn" rectAlignment="LowerLeft" width="150" onClick="OnScenarioClicked(this);">
+                    <TextMeshPro internalId="name" text="BOTÃO" />
+                </Button>
+            </VerticalLayout>
+            <TextMeshPro class="label" text="Aviso: perderá o estado atual do voo!" />
+            <Panel preferredHeight="50">
+                <Button class="btn" rectAlignment="LowerCenter" width="50%" onClick="OnCancelClicked();">
+                    <TextMeshPro text="FECHAR" />
+                </Button>
+            </Panel>
+        </VerticalLayout>
+    </Panel>
+</XmlLayout>

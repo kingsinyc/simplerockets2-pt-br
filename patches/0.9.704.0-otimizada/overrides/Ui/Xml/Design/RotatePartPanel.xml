@@ -1,0 +1,72 @@
+<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+   <Include path="Ui/Xml/Design/DesignStyles.xml" />
+   <Defaults>
+      <Spinner class="angle-spinner" numericFormat="0.##" stepSize="30.0" minValue="-180" maxValue="180" numericWrap="true" />
+   </Defaults>
+
+   <VerticalLayout class="no-image" childForceExpandHeight="false" padding="20" spacing="10" pivot="0 1">
+      <VerticalLayout id="content" class="no-image" childForceExpandHeight="false" spacing="10" pivot="0 1">
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Encaixe" tooltip="Altera o número de graus de rotação a cada passo" />
+            <Spinner id="spinner-snap" numericFormat="0.##" onNumericValueChanged="OnSnapChanged();" stepSize="5.0" minValue="0" maxValue="45">
+               <TextMeshProInputField>
+                  <TMP_Text />
+               </TextMeshProInputField>
+            </Spinner>
+         </Panel>
+
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Modo" tooltip="Indica as peças que serão rotacionadas" />
+            <Spinner id="spinner-mode" value="Connected" values="Self;Connected" onValueChanged="OnModeChanged(selectedValue);">
+               <TextMeshPro />
+            </Spinner>
+         </Panel>
+
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Direção" tooltip="A orientação a utilizar ao girar" />
+            <Spinner id="spinner-orientation" value="World" values="Local;World" onValueChanged="OnOrientationChanged(selectedValue);">
+               <TextMeshPro />
+            </Spinner>
+         </Panel>
+
+         <Panel class="slider">
+            <TextMeshPro class="label tooltip" text="Sensibilidade" tooltip="Indica a sensibilidade do gizmo de rotação ao arrastar" />
+            <TextMeshPro id="sensitivity-text" class="value" text="Nenhum" />
+            <Slider id="sensitivity-slider" onValueChanged="OnSensitivityChanged(selectedValue);" />
+         </Panel>
+
+         <Panel id="template-header" class="header">
+            <Panel height="35" rectAlignment="LowerCenter">
+               <TextMeshPro internalId="label" text="Rotação" fontStyle="Bold,UpperCase" />
+            </Panel>
+            <Image class="separator" />
+         </Panel>
+
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Ângulo X" tooltip="Rotação atual da peça em torno do eixo X" />
+            <Spinner id="spinner-x" class="angle-spinner" onNumericValueChanged="OnAngleChanged();">
+               <TextMeshProInputField>
+                  <TMP_Text />
+               </TextMeshProInputField>
+            </Spinner>
+         </Panel>
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Ângulo Y" tooltip="Rotação atual da peça em torno do eixo Y" />
+            <Spinner id="spinner-y" class="angle-spinner" onNumericValueChanged="OnAngleChanged();">
+               <TextMeshProInputField>
+                  <TMP_Text />
+               </TextMeshProInputField>
+            </Spinner>
+         </Panel>
+         <Panel class="spinner row">
+            <TextMeshPro class="label tooltip" text="Ângulo Z" tooltip="Rotação atual da peça em torno do eixo Z" />
+            <Spinner id="spinner-z" class="angle-spinner" onNumericValueChanged="OnAngleChanged();">
+               <TextMeshProInputField>
+                  <TMP_Text />
+               </TextMeshProInputField>
+            </Spinner>
+         </Panel>
+      </VerticalLayout>
+      <TextMeshPro id="message-text" text="Mensagem" preferredHeight="50" />
+   </VerticalLayout>
+</XmlLayout>

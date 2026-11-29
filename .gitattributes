@@ -1,1 +1,3 @@
 *.bsdiff binary
+# Preserva os bytes dos XML validados no jogo.
+patches/0.9.704.0-otimizada/overrides/**/*.xml -text whitespace=cr-at-eol,-blank-at-eol,-blank-at-eof

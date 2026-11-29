@@ -1,0 +1,50 @@
+<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+   <Include path="Ui/Xml/Design/DesignStyles.xml" />
+   <Defaults>
+      <Spinner class="position-spinner" numericFormat="0.##" stepSize="0.1" minValue="-9999" maxValue="9999" />
+   </Defaults>
+
+   <VerticalLayout class="no-image" childForceExpandHeight="false" padding="20" spacing="10" pivot="0 1">
+      <Panel class="spinner row">
+         <TextMeshPro class="label tooltip" text="Tam. Grel" tooltip="Fixar peças à fuselagem em coordenadas verticais predefinidas" />
+         <Spinner id="spinner-grid-size" numericFormat="0.##" onNumericValueChanged="OnGridSizeChanged();" stepSize="0.05" minValue="0" maxValue="2">
+            <TextMeshProInputField>
+               <TMP_Text />
+            </TextMeshProInputField>
+         </Spinner>
+      </Panel>
+
+      <Panel class="spinner row">
+         <TextMeshPro class="label tooltip" text="Encaixe" tooltip="Fixar peças à fuselagem em ângulos predefinidos" />
+         <Spinner id="spinner-angle-snap" numericFormat="0.##" onNumericValueChanged="OnAngleSnapChanged();" stepSize="5.0" minValue="0" maxValue="180">
+            <TextMeshProInputField>
+               <TMP_Text />
+            </TextMeshProInputField>
+         </Spinner>
+      </Panel>
+
+      <Panel class="row">
+         <TextMeshPro class="label tooltip" text="Mostrar controles de redimensionamento" rectAlignment="MiddleLeft" tooltip="Mostrar gizmos para controlar o tamanho de tanques de combustível, asas, etc." />
+         <Toggle id="enable-gizmos-toggle" rectAlignment="MiddleRight" onValueChanged="OnEnableGizmosChanged();" />
+      </Panel>
+
+      <Panel class="row">
+         <TextMeshPro class="label tooltip" text="Rodar Peças Auto." rectAlignment="MiddleLeft" tooltip="Permitir que as peças rodem para a posição correta ao sugerir ligações." />
+         <Toggle id="enable-auto-rotation" rectAlignment="MiddleRight" onValueChanged="OnEnableAutoRotationChanged();" />
+      </Panel>
+
+      <Panel class="row">
+         <TextMeshPro class="label tooltip" text="Mostrar pontos de conexão" rectAlignment="MiddleLeft" tooltip="Mostrar pontos de fixação ao mover peças." />
+         <Toggle id="show-attach-points" rectAlignment="MiddleRight" onValueChanged="OnShowAttachPointsChanged();" />
+      </Panel>
+
+      <Panel class="row">
+         <TextMeshPro class="label tooltip" text="Autoajustar Peças" rectAlignment="MiddleLeft" tooltip="Redimensionar automaticamente as peças para terem o mesmo tamanho quando ligadas." />
+         <Toggle id="enable-auto-resize" rectAlignment="MiddleRight" onValueChanged="OnEnableAutoResizeChanged();" />
+      </Panel>
+
+      <Button class="btn btn-primary" rectAlignment="LowerLeft" onClick="OnPartConnectionsButtonClicked();" tooltip="Ver as ligações de uma peça a outras peças.">
+         <TextMeshPro text="LIGAÇÕES DA PEÇA" />
+      </Button>
+   </VerticalLayout>
+</XmlLayout>

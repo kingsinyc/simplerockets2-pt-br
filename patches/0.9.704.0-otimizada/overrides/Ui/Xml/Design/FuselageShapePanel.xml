@@ -1,0 +1,120 @@
+<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+   <Include path="Ui/Xml/Design/DesignStyles.xml" />
+   <Defaults>
+   </Defaults>
+
+   <VerticalScrollView class="no-image">
+      <VerticalLayout id="content-root" class="no-image" childForceExpandHeight="false" pivot="0 1" contentSizeFitter="vertical" rectAlignment="UpperCenter" childAlignment="UpperCenter" padding="20" spacing="10">
+         <Panel class="spinner row no-image">
+            <TextMeshPro class="label tooltip" text="Tam. Grel" tooltip="Altera a distância percorrida a cada passo" />
+            <Spinner id="spinner-grid-size" numericFormat="0.##" onNumericValueChanged="OnGridSizeSpinnerChanged();" stepSize="0.05" minValue="0" maxValue="2">
+               <TextMeshProInputField>
+                  <TMP_Text />
+               </TextMeshProInputField>
+            </Spinner>
+         </Panel>
+         <TextMeshPro id="message-text" />
+         <VerticalLayout id="joint-panel" class="no-image" spacing="10" padding="0 0 0 50">
+
+            <Panel class="row" preferredHeight="40">
+               <ContentButton class="btn btn-primary" onClick="OnBackwardsClicked();" rectAlignment="MiddleLeft" width="45%" tooltip="Alterar seleção" tooltipPosition="Above">
+                  <Image sprite="Ui/Sprites/Design/IconArrowRightLong" setNativeSize="true" rotation="0 0 180" />
+               </ContentButton>
+               <ContentButton class="btn btn-primary" onClick="OnForwardsClicked();" rectAlignment="MiddleRight" width="45%" tooltip="Alterar seleção" tooltipPosition="Above">
+                  <Image sprite="Ui/Sprites/Design/IconArrowRightLong" setNativeSize="true" />
+               </ContentButton>
+            </Panel>
+            
+            <Panel class="spinner row">
+               <TextMeshPro class="label tooltip" text="Largura" tooltip="A largura da secção transversal da peça" />
+               <Spinner id="spinner-width" numericFormat="0.####" onNumericValueChanged="OnWidthChanged(selectedValue);">
+                  <TextMeshProInputField>
+                     <TMP_Text />
+                  </TextMeshProInputField>
+               </Spinner>
+            </Panel>
+
+            <Panel class="spinner row">
+               <TextMeshPro class="label tooltip" text="Profundidade" tooltip="A profundidade da seção transversal da peça" />
+               <Spinner id="spinner-depth" numericFormat="0.####" onNumericValueChanged="OnDepthChanged(selectedValue);">
+                  <TextMeshProInputField>
+                     <TMP_Text />
+                  </TextMeshProInputField>
+               </Spinner>
+            </Panel>
+
+            <Panel class="slider">
+               <TextMeshPro class="label tooltip" text="Raio do canto" tooltip="Valores maiores geram bordas arredondadas. Valores menores geram bordas retas" />
+               <TextMeshPro name="slider-value" class="value" text="Nenhum" />
+               <Slider id="corner-radius-all" />
+            </Panel>
+
+            <Panel class="slider">
+               <TextMeshPro class="label tooltip" text="Canto 1" />
+               <TextMeshPro name="slider-value" class="value" text="Nenhum" />
+               <Slider id="corner-radius-1" />
+            </Panel>
+
+            <Panel class="slider">
+               <TextMeshPro class="label tooltip" text="Canto 2" />
+               <TextMeshPro name="slider-value" class="value" text="Nenhum" />
+               <Slider id="corner-radius-2" />
+            </Panel>
+
+            <Panel class="slider">
+               <TextMeshPro class="label tooltip" text="Canto 3" />
+               <TextMeshPro name="slider-value" class="value" text="Nenhum" />
+               <Slider id="corner-radius-3" />
+            </Panel>
+
+            <Panel class="slider">
+               <TextMeshPro class="label tooltip" text="Canto 4" />
+               <TextMeshPro name="slider-value" class="value" text="Nenhum" />
+               <Slider id="corner-radius-4" />
+            </Panel>
+
+            <Panel id="add-section-row" class="row" preferredHeight="40">
+               <Image color="Border" height="1" rectAlignment="UpperCenter" />
+               <Button class="btn btn-primary" onClick="OnAddSectionClicked();" rectAlignment="LowerCenter" width="80%">
+                  <TextMeshPro text="Adicionar secção" />
+               </Button>
+            </Panel>
+         </VerticalLayout>
+         <VerticalLayout id="fuselage-panel" class="no-image" spacing="10" active="false">
+            <Panel class="row" preferredHeight="40">
+               <ContentButton class="btn btn-primary" onClick="OnBackwardsClicked();" rectAlignment="MiddleLeft" width="45%" tooltip="Alterar seleção da peça" tooltipPosition="Above">
+                  <Image sprite="Ui/Sprites/Design/IconArrowRightLong" setNativeSize="true" rotation="0 0 180" />
+               </ContentButton>
+               <ContentButton class="btn btn-primary" onClick="OnForwardsClicked();" rectAlignment="MiddleRight" width="45%" tooltip="Alterar seleção da peça" tooltipPosition="Above">
+                  <Image sprite="Ui/Sprites/Design/IconArrowRightLong" setNativeSize="true" />
+               </ContentButton>
+            </Panel>
+
+            <Panel class="spinner row">
+               <TextMeshPro class="label tooltip" text="Comp" tooltip="O comprimento da peça" />
+               <Spinner id="spinner-offset-y" numericFormat="0.####" onNumericValueChanged="OnFuselageOffsetChanged();">
+                  <TextMeshProInputField>
+                     <TMP_Text />
+                  </TextMeshProInputField>
+               </Spinner>
+            </Panel>
+            <Panel class="spinner row">
+               <TextMeshPro class="label tooltip" text="Deslocamento X" tooltip="O deslocamento ao longo do eixo X para a peça" />
+               <Spinner id="spinner-offset-x" numericFormat="0.####" onNumericValueChanged="OnFuselageOffsetChanged();">
+                  <TextMeshProInputField>
+                     <TMP_Text />
+                  </TextMeshProInputField>
+               </Spinner>
+            </Panel>
+            <Panel class="spinner row">
+               <TextMeshPro class="label tooltip" text="Deslocamento Z" tooltip="O deslocamento ao longo do eixo Z para a peça" />
+               <Spinner id="spinner-offset-z" numericFormat="0.####" onNumericValueChanged="OnFuselageOffsetChanged();">
+                  <TextMeshProInputField>
+                     <TMP_Text />
+                  </TextMeshProInputField>
+               </Spinner>
+            </Panel>
+         </VerticalLayout>
+      </VerticalLayout>
+   </VerticalScrollView>
+</XmlLayout>

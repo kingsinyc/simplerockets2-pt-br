@@ -1,0 +1,65 @@
+﻿<XmlLayout xmlns="http://www.w3schools.com" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../Packages/ThirdParty/XmlLayout/UI/XmlLayout/Configuration/XmlLayout.xsd">
+   <Include path="Ui/Xml/Styles.xml" />
+   <Defaults>
+   </Defaults>
+
+   <Panel id="panel" showAnimation="FadeIn" hideAnimation="FadeOut" animationDuration="0.1" class="dialog-background">
+      <VerticalLayout id="form" class="panel border" width="400" contentSizeFitter="vertical" spacing="0" padding="25">
+         <VerticalLayout contentSizeFitter="vertical" spacing="0" padding="0">
+            <TextMeshPro id="header-text" class="value" text="NOVO JOGO" minHeight="25" fontSize="18" />
+            <Panel preferredHeight="10" />
+
+            <Panel class="row" padding="0">
+               <TextMeshProInputField id="name-input" text="">
+                  <TMP_Placeholder text="Nome da Empresa" alignment="Center" />
+                  <TMP_Text text="" alignment="Center" />
+               </TextMeshProInputField>
+            </Panel>
+
+            <Panel preferredHeight="20" />
+
+            <TextMeshPro class="label" text="MODO DE JOGO" preferredHeight="30" active="false" />
+            <Panel preferredHeight="10" active="false" />
+
+            <Panel class="row toggle-buttons" rectAlignment="UpperCenter" preferredHeight="30" active="false">
+               <ToggleGroup>
+                  <ToggleButton id="toggle-career" onValueChanged="OnGameTypeChanged(true);">
+                     <TextMeshPro text="Carreira" />
+                  </ToggleButton>
+                  <ToggleButton id="toggle-sandbox" rectAlignment="MiddleRight" isOn="true" onValueChanged="OnGameTypeChanged(false);">
+                     <TextMeshPro text="Modo livre" />
+                  </ToggleButton>
+               </ToggleGroup>
+            </Panel>
+
+            <Panel color="#0000004A" preferredHeight="100" padding="10" active="false">
+               <TextMeshPro id="description-career" text="O modo carreira ainda está em desenvolvimento." active="false" />
+               <TextMeshPro id="description-sandbox" text="No modo livre, todas as peças já estão disponíveis. Você pode construir o que quiser sem gastar dinheiro nem pesquisar componentes." />
+            </Panel>
+
+            <Panel preferredHeight="10" active="false" />
+
+            <TextMeshPro class="label" text="SISTEMA PLANETÁRIO" preferredHeight="30" active="true" />
+            <Panel preferredHeight="10" active="true" />
+
+            <Button id="planetary-system-button" class="btn audio-btn-back" onClick="OnPlanetarySystemButtonClicked();">
+               <TextMeshPro text="Nome do Sist." />
+            </Button>
+            
+            <Panel preferredHeight="20" />
+
+            <TextMeshPro id="validation-text" color="Warning" text="Digite o nome da empresa acima." active="false" />
+
+         </VerticalLayout>
+         <Panel preferredHeight="50">
+            <Button id="cancel-button" class="btn audio-btn-back" rectAlignment="LowerLeft" width="150" onClick="OnCancelButtonClicked();">
+               <TextMeshPro text="CANCELAR" />
+            </Button>
+            <Button id="okay-button" class="btn btn-primary audio-btn-big" rectAlignment="LowerRight" width="150" onClick="OnOkayButtonClicked();">
+               <TextMeshPro text="OK" />
+            </Button>
+         </Panel>
+      </VerticalLayout>
+      <TextMeshPro id="loading" text="Aguarde..." active="false" />
+   </Panel>
+</XmlLayout>
