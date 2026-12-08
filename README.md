@@ -9,7 +9,7 @@ Tradução comunitária parcial para o SimpleRockets 2 no Windows. Os pacotes co
 | **0.9.704.0** | **Ampliada** | Mostra textos em PT-BR diretamente de duas DLLs do jogo. Inclui a interface, tutoriais, descrições de peças, menus e opções do Vizzy. Alguns termos internos, nomes e textos adicionais podem aparecer em inglês. |
 | **0.9.704.0** | **Otimizada** | Menus, editor, painéis de voo, títulos e descrições das missões e principais blocos do Vizzy. Alguns rótulos, opções de blocos e instruções durante o tutorial aparecem em inglês. |
 | **0.9.704.0** | **Estendida** | Interface, descrições, missões, instruções de tutoriais e mais opções do Vizzy, como **Acelerador**, **Arfagem** e **Rumo**. |
-| **0.8.107.0** | **Original do projeto** | Interface, descrições, missões e tutoriais. |
+| **0.8.107.0** | **Revisada** | Interface, propriedades das peças, configurações e suas dicas, editor de estágios, avisos de voo e salvamento, missões e tutoriais. |
 
 Para ter mais telas em português na **0.9.704.0**, use a edição ampliada. A edição otimizada continua disponível e tem uma comparação de desempenho feita na plataforma de lançamento com a versão original e a estendida. [Resultados e limites do teste da edição otimizada](docs/edicao-otimizada.md#teste-de-desempenho).
 
@@ -17,7 +17,7 @@ Para ter mais telas em português na **0.9.704.0**, use a edição ampliada. A e
 
 1. Feche o jogo, inclusive outras cópias abertas.
 2. Instale o **Python 3** se precisar. O aplicador usa a biblioteca padrão. [Python para Windows](https://www.python.org/downloads/windows/).
-3. Baixe e extraia o ZIP da edição escolhida. Todas as edições também estão no ZIP da branch **main**, em **Code → Download ZIP**. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.2) · [Release da edição otimizada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-otimizada.1).
+3. Baixe e extraia o ZIP da edição escolhida. Todas as edições também estão no ZIP da branch **main**, em **Code → Download ZIP**. [Release da edição ampliada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-ampliada.2) · [Release da edição otimizada](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.9.704.0-ptbr-otimizada.1) · [Release da revisão para 0.8.107.0](https://github.com/kingsinyc/simplerockets2-pt-br/releases/tag/v0.8.107.0-ptbr.2).
 4. Abra a pasta extraída e digite `powershell` na barra de endereço do Explorador para abrir o terminal nessa pasta.
 5. Localize a pasta que contém `SimpleRockets2.exe` e substitua `C:\Games\SimpleRockets 2` pelo seu caminho nos comandos. Mantenha as aspas.
 
@@ -48,6 +48,10 @@ py -3 .\aplicar_ptbr.py "C:\Games\SimpleRockets 2"
 ```
 
 O aplicador identifica a versão pelos arquivos do jogo. Se a edição otimizada estiver instalada, use primeiro o comando de restauração dela.
+
+O mesmo comando atualiza a tradução **0.8.107.0-ptbr.1** para a revisão **0.8.107.0-ptbr.2**. Para atualizar, guarde o backup `_backup_idioma_original` criado na primeira instalação. O aplicador valida os arquivos do jogo e do backup antes de substituir os arquivos da tradução.
+
+A revisão da **0.8.107.0** amplia a tradução das propriedades das peças, das ferramentas de simetria e dos controles do editor. Ela também traduz as opções gráficas e suas dicas, além de mais mensagens de voo e salvamento. Alguns nomes padrão, como **Launch Pad**, ainda aparecem em inglês.
 
 ## Restaurar o inglês
 

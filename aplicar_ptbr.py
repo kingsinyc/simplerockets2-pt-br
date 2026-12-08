@@ -82,18 +82,25 @@ def apply_bsdiff(original, patch, expected_size):
 
 def select_patch(game):
     current = {}
+    versions = []
     for version, folder, nested_backup in EDITIONS:
-        manifest = json.loads((folder / "manifesto.json").read_text(encoding="utf-8"))
+        manifest_path = folder / "manifesto.json"
+        if not manifest_path.is_file():
+            continue
+        versions.append(version)
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
         for name, entry in manifest.items():
             if name not in current:
                 target = game / name
                 current[name] = digest(target.read_bytes()) if target.is_file() else None
-            if current[name] not in (entry["original"], entry["traduzido"]):
+            if current[name] not in (entry["original"], entry["traduzido"], *entry.get("anteriores", ())):
                 break
         else:
             return version, folder, nested_backup, manifest
-    versions = " e ".join(version for version, _, _ in EDITIONS)
-    raise ValueError(f"Os arquivos do jogo não correspondem às instalações compatíveis ({versions}).")
+    if not versions:
+        raise ValueError("Nenhum manifesto de tradução foi encontrado no pacote.")
+    supported_versions = " e ".join(versions)
+    raise ValueError(f"Os arquivos do jogo não correspondem às instalações compatíveis ({supported_versions}).")
 
 
 def stage_changes(game, staging, restore, folder, nested_backup, manifest):
@@ -105,7 +112,7 @@ def stage_changes(game, staging, restore, folder, nested_backup, manifest):
         wanted = entry["original" if restore else "traduzido"]
         if current == wanted:
             continue
-        if current != entry["traduzido" if restore else "original"]:
+        if current not in (entry["original"], entry["traduzido"], *entry.get("anteriores", ())):
             raise ValueError(f"{target.name} não corresponde à versão compatível.")
 
         backup = game / BACKUP / (name if nested_backup else target.name)
@@ -113,8 +120,8 @@ def stage_changes(game, staging, restore, folder, nested_backup, manifest):
             original = backup.read_bytes()
             if digest(original) != entry["original"]:
                 raise ValueError(f"O backup de {target.name} não corresponde ao original.")
-        elif restore:
-            raise ValueError(f"Backup de {target.name} não encontrado.")
+        elif current != entry["original"]:
+            raise ValueError(f"Backup original de {target.name} não encontrado.")
         else:
             original = data
 
