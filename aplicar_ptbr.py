@@ -116,12 +116,21 @@ def stage_changes(game, staging, restore, folder, nested_backup, manifest):
             raise ValueError(f"{target.name} não corresponde à versão compatível.")
 
         backup = game / BACKUP / (name if nested_backup else target.name)
+        # Arquivos com "etapas" são atualizados em sequência (original -> revisão anterior -> atual).
+        # Sem o backup original, a atualização continua a partir da etapa que corresponde ao arquivo atual.
+        steps = entry.get("etapas") or [{"patch": target.name + ".bsdiff", "tamanho": entry["tamanho_traduzido"]}]
+        start = 0
         if backup.exists():
             original = backup.read_bytes()
             if digest(original) != entry["original"]:
                 raise ValueError(f"O backup de {target.name} não corresponde ao original.")
         elif current != entry["original"]:
-            raise ValueError(f"Backup original de {target.name} não encontrado.")
+            reached = [index for index, step in enumerate(steps) if step.get("sha256") == current]
+            if restore or not reached:
+                raise ValueError(f"Backup original de {target.name} não encontrado.")
+            start = reached[-1] + 1
+            original = data
+            backup = None
         else:
             original = data
 
@@ -131,8 +140,10 @@ def stage_changes(game, staging, restore, folder, nested_backup, manifest):
         if restore:
             output.write_bytes(original)
         else:
-            patch = (folder / (target.name + ".bsdiff")).read_bytes()
-            output.write_bytes(apply_bsdiff(original, patch, entry["tamanho_traduzido"]))
+            result = original
+            for step in steps[start:]:
+                result = apply_bsdiff(result, (folder / step["patch"]).read_bytes(), step["tamanho"])
+            output.write_bytes(result)
         if digest(output.read_bytes()) != wanted:
             raise ValueError(f"Falha na verificação de {target.name}.")
         changes.append((target, rollback, output, backup))
@@ -148,7 +159,7 @@ def change_language(game, restore):
         changes = stage_changes(game, staging, restore, folder, nested_backup, manifest)
         if not restore:
             for _, rollback, _, backup in changes:
-                if not backup.exists():
+                if backup is not None and not backup.exists():
                     backup.parent.mkdir(parents=True, exist_ok=True)
                     staged_backup = staging / (backup.name + ".backup")
                     shutil.copyfile(rollback, staged_backup)

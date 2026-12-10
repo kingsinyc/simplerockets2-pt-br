@@ -6,23 +6,39 @@
   },
   "SimpleRockets2_Data/resources.assets": {
     "original": "cbb5d0a805552a996ea5de99bbb8f5468d672a0b626eaf53ed9e253a211fe2d9",
-    "traduzido": "3d8e31c2eb986a5b2ff9709bd17fefa903e16bf80ff9b6ea3caec2d2d4a26cdb",
-    "tamanho_traduzido": 35816296,
+    "traduzido": "f8da1225eac3ac71fffef6070a57954db8d892431e26184723385f384d7a4a2b",
+    "tamanho_traduzido": 35816576,
     "anteriores": [
-      "831bdb75324ca51c55e1a501c34fa98590fd53ae11d69685e4c8089bccab9539"
+      "831bdb75324ca51c55e1a501c34fa98590fd53ae11d69685e4c8089bccab9539",
+      "3d8e31c2eb986a5b2ff9709bd17fefa903e16bf80ff9b6ea3caec2d2d4a26cdb"
     ]
   },
   "SimpleRockets2_Data/Managed/SimpleRockets2.dll": {
     "original": "39c3ba801c04a92c2cca0e3cf61c55abf1a23de4374c2609de189c65219958ba",
-    "traduzido": "04558f1570bff884930a542f0f2266a3d71739d541ca0b0949bc553a5407c177",
-    "tamanho_traduzido": 2540544,
+    "traduzido": "c79ee009e3a86a531b56d927b6269ca67b2df514a6c272a085e9863219f49e32",
+    "tamanho_traduzido": 2544640,
     "anteriores": [
-      "81e0d0ef0f19dbbf636ccf1c25e7085746f52a91f2b5d220c15ee9b7bbd1d22c"
+      "81e0d0ef0f19dbbf636ccf1c25e7085746f52a91f2b5d220c15ee9b7bbd1d22c",
+      "04558f1570bff884930a542f0f2266a3d71739d541ca0b0949bc553a5407c177"
     ]
   },
   "SimpleRockets2_Data/Managed/ModApi.dll": {
     "original": "670695ebe53703986569dc1ef90edbe590fb3caf21222ab76c29f1205989afd9",
-    "traduzido": "ab023513a83b08c16775e132a0c1321b878abdf75605046d98c40b5b70caebc8",
-    "tamanho_traduzido": 917504
+    "traduzido": "16007b88ddd078b0b391ca2c2420aff86487e4b622f9498d3ab74c4e81c29105",
+    "tamanho_traduzido": 917504,
+    "anteriores": [
+      "ab023513a83b08c16775e132a0c1321b878abdf75605046d98c40b5b70caebc8"
+    ],
+    "etapas": [
+      {
+        "patch": "ModApi.dll.bsdiff",
+        "tamanho": 917504,
+        "sha256": "ab023513a83b08c16775e132a0c1321b878abdf75605046d98c40b5b70caebc8"
+      },
+      {
+        "patch": "ModApi.dll.ptbr3.bsdiff",
+        "tamanho": 917504
+      }
+    ]
   }
 }
