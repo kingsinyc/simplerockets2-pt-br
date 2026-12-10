@@ -15,11 +15,12 @@
   },
   "SimpleRockets2_Data/Managed/SimpleRockets2.dll": {
     "original": "39c3ba801c04a92c2cca0e3cf61c55abf1a23de4374c2609de189c65219958ba",
-    "traduzido": "c79ee009e3a86a531b56d927b6269ca67b2df514a6c272a085e9863219f49e32",
+    "traduzido": "204b6471478bff6a2de8e4d81708ad60b85e07df742a8c9bba986a0360e28e71",
     "tamanho_traduzido": 2544640,
     "anteriores": [
       "81e0d0ef0f19dbbf636ccf1c25e7085746f52a91f2b5d220c15ee9b7bbd1d22c",
-      "04558f1570bff884930a542f0f2266a3d71739d541ca0b0949bc553a5407c177"
+      "04558f1570bff884930a542f0f2266a3d71739d541ca0b0949bc553a5407c177",
+      "c79ee009e3a86a531b56d927b6269ca67b2df514a6c272a085e9863219f49e32"
     ]
   },
   "SimpleRockets2_Data/Managed/ModApi.dll": {

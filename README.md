@@ -57,6 +57,8 @@ A revisão **0.8.107.0-ptbr.3** completa a tradução das propriedades das peça
 - **Voo:** o título do painel da peça usa o nome traduzido (por exemplo, **Interestágio** e **Tanque de combustível**), o modo de velocidade aparece como **Superfície**, **Órbita** e **Alvo**, e "No Activity" virou **Sem atividade**.
 - **Mais textos:** cerca de 550 textos de tela nas DLLs e 40 nos arquivos de dados, como mensagens, dicas e painéis.
 
+Uma primeira publicação da ptbr.3 trocava os ícones de apoastro e periastro do mapa e os controles do nó de manobra por quadrados brancos. Isso já foi corrigido: rodar o aplicador de novo atualiza a instalação.
+
 Os nomes das opções de **Configurações** que o jogo usa para salvar as preferências continuam em inglês. Traduzi-los faria o jogo perder as configurações salvas. Alguns nomes padrão, como **Launch Pad**, também continuam em inglês.
 
 A atualização da **ptbr.2** para a **ptbr.3** funciona mesmo sem o backup original do `ModApi.dll`. O aplicador parte do arquivo da ptbr.2.
